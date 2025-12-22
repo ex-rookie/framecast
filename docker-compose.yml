@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  framecast:
+    build: .
+    container_name: framecast
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      
+      # Chromecast Settings
+      - CHROMECAST_NAME=Living Room TV
+      
+      # Display Settings
+      - SHOW_OVERLAY=true
+      - CHRONOLOGICAL=false
+      
+      # Weather Settings (Optional)
+      - OWM_API_KEY=
+      - LAT=
+      - LON=
+      
+      # Image Settings
+      - IMAGE_FOLDER=/app/images
+      - STARTUP_SUBFOLDER=
+      
+      # Server Settings
+      - PORT=8215  # Change this to use a different port
+      
+    volumes:
+      # Mount your photo directory here
+      - /path/to/your/photos:/app/images:ro
+      
+      # Optional: Mount source code for development (live code changes)
+      # Uncomment the line below if you want to modify the code
+      # - ./app:/app/app:ro
