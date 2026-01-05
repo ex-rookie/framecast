@@ -12,6 +12,7 @@ class ChromecastService:
     
     def trigger_reload(self):
         """Trigger Chromecast to reload the slideshow."""
+        browser = None
         try:
             chromecasts, browser = pychromecast.get_chromecasts()
             cast = next((cc for cc in chromecasts if cc.name == Config.CHROMECAST_NAME), None)
@@ -23,6 +24,9 @@ class ChromecastService:
                 dcast.load_url(f"http://{ip}:{Config.PORT}/", force=True)
         except Exception as e:
             print(f"Error triggering Chromecast reload: {e}")
+        finally:
+            if browser:
+                browser.stop_discovery()
     
     def start_watchdog(self):
         """Start the Chromecast watchdog service."""
@@ -45,6 +49,7 @@ class ChromecastService:
         time.sleep(10)  # Initial delay
         
         while self.running:
+            browser = None
             try:
                 chromecasts, browser = pychromecast.get_chromecasts()
                 cast = next((cc for cc in chromecasts if cc.name == Config.CHROMECAST_NAME), None)
@@ -65,6 +70,9 @@ class ChromecastService:
                     
             except Exception as e:
                 print(f"Watchdog error: {e}")
+            finally:
+                if browser:
+                    browser.stop_discovery()
             
             time.sleep(60)  # Check every minute
 
