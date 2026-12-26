@@ -48,6 +48,9 @@ Thumbs.db
 # Docker
 .dockerignore
 
+# Local tracking
+PROJECT_STATUS.md
+
 # Logs
 *.log
 logs/

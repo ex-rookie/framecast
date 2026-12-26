@@ -1,0 +1,3 @@
+# Force GitHub linguist to detect repo as Python
+*.py linguist-detectable=true
+*.html linguist-detectable=false
