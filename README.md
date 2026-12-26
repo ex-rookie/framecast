@@ -157,6 +157,7 @@ Full control - build the Docker image yourself.
 | `STARTUP_SUBFOLDER` | "" | Default subfolder to play on startup |
 | `SHOW_OVERLAY` | "true" | Show weather and time overlay |
 | `CHRONOLOGICAL` | "false" | Sort photos by date (true) or random (false) |
+| `TRANSITION_TIME` | "30000" | Time between photo transitions in milliseconds |
 | `OWM_API_KEY` | "" | OpenWeatherMap API key (optional) |
 | `LAT` | "" | Latitude for weather data |
 | `LON` | "" | Longitude for weather data |

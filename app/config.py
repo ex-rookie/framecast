@@ -21,7 +21,7 @@ class Config:
     PORT = int(os.getenv('PORT', '8215'))
     
     # Constants
-    TRANSITION_TIME = 30000
+    TRANSITION_TIME = int(os.getenv('TRANSITION_TIME', '30000'))
     MAX_RESOLUTION = (1920, 1080)
     VALID_IMG_EXT = ('.jpg', '.jpeg', '.png', '.webp', '.bmp', '.heic', '.heif')
     WEATHER_CACHE_DURATION = 900  # 15 minutes
